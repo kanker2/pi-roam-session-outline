@@ -16,7 +16,7 @@ This is a reduced version of the Conversation Navigator of [jerrywu001/pi-roam-p
 - A turn in which the agent asked you something has a dot: orange while it waits for your answer, green once answered. The floating message says what was asked, and the answer when it is a single choice or text. This works with every Pi Roam request, such as a question, a form of a plugin or an approval.
 - With the plugin `session.tree` (a version that shares its labels, `session.tree.labels`), a turn with a label has a violet dot, and the floating message shows the labels. It is optional.
 - The lines use the full height of the chat. When they do not fit, scroll them with the wheel or drag them.
-- The chat does not move and does not get narrower.
+- On a wide screen the chat does not move. On a narrow screen (up to 640 px) the chat is a little narrower on the right, so that the lines and dots do not cover the text.
 
 ## What changed from the original
 
@@ -36,7 +36,6 @@ Then reload the page. If you have `wuchao.conversation-nav`, remove it first, or
 
 ## Limits
 
-- On a narrow screen, the lines are at the very edge and can touch your message bubbles.
 - Older messages load 1.5 seconds after you open a session. Until then, the outline shows only the recent messages.
 - To draw all the lines, the plugin reads the whole conversation from your server, 100 entries at a time.
 - Dots show only requests of the main conversation, not of subagents. For a form with several questions, the message shows the questions but not your answers.

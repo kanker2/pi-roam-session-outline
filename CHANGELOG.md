@@ -3,7 +3,8 @@
 ## [0.3.0]
 
 - A violet dot on the turns that have a label of `session.tree`, with the labels in the floating message.
-- Fainter dots.
+- Fainter dots, which move with the wave of the lines.
+- On a narrow screen the chat leaves room for the lines and dots.
 
 ## [0.2.0]
 

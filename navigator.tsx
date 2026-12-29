@@ -205,7 +205,7 @@ export function Navigator({ session, conversation, root }: Props) {
 		position.height > 160 &&
 		root.getClientRects().length > 0;
 	const style = {
-		"--nav-left": `${position.left + position.width - RAIL_WIDTH - (roomy ? RAIL_INSET : -11)}px`,
+		"--nav-left": `${position.left + position.width - RAIL_WIDTH - (roomy ? RAIL_INSET : -5)}px`,
 		"--nav-top": `${position.top + 8}px`,
 		"--nav-height": `${Math.min(560, position.height - 48)}px`,
 	} as CSSProperties;
@@ -238,6 +238,13 @@ export function Navigator({ session, conversation, root }: Props) {
 								key={turn.id}
 								href={href}
 								className={styles.tick}
+								// The line and its dots grow and move together.
+								style={
+									{
+										"--tick-scale":
+											hovered === undefined ? 1 : 1 + 1.1 * Math.exp(-((index - hovered) ** 2) / 2.88),
+									} as CSSProperties
+								}
 								data-active={turn.id === active ? "" : undefined}
 								aria-label={t("turnLabel", turn.number, turn.text.slice(0, 80))}
 								aria-current={turn.id === active ? "step" : undefined}
@@ -266,11 +273,7 @@ export function Navigator({ session, conversation, root }: Props) {
 									setPreview(undefined);
 								}}
 							>
-								<span
-									style={{
-										transform: `scaleX(${hovered === undefined ? 1 : 1 + 1.1 * Math.exp(-((index - hovered) ** 2) / 2.88)})`,
-									}}
-								/>
+								<span />
 								{labels.has(turn.id) && <i className={styles.labelDot} />}
 								{requests.get(turn.id)?.map((request) => (
 									<MarkDot key={request} request={request} />

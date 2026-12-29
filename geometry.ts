@@ -1,7 +1,7 @@
 export type Rect = { left: number; right: number; top: number; bottom: number };
 /** The rail's offset from the reading area's right edge, its width, and the gap kept from the text keyline. */
 export const RAIL_INSET = 8;
-export const RAIL_WIDTH = 36;
+export const RAIL_WIDTH = 44;
 export const RAIL_GAP = 4;
 /** The smallest right gutter beside the reading area that holds the whole rail without covering text. */
 export const RAIL_GUTTER = RAIL_INSET + RAIL_WIDTH + RAIL_GAP;

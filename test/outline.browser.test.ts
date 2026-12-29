@@ -86,6 +86,13 @@ async function run(viewport: Viewport, phone: boolean, after: (f: () => Promise<
 	);
 	await b.wait(`document.querySelector('${CARD}')`);
 	await b.settled(CARD);
+	await new Promise((resolve) => setTimeout(resolve, 300));
+	// The dot stays clear of the line (magnified here), and on a phone of the text too.
+	const gaps = await b.evaluate<number[]>(
+		`(()=>{const box=(s)=>document.querySelector(s).getBoundingClientRect();const tick='${NAV} a:nth-of-type(2)';const dot=box(tick+' [data-mark]');const column=document.querySelector('[data-transcript-scroller] [data-selectable]');return [box(tick+' span').left-dot.right, dot.left-(column.getBoundingClientRect().right-parseFloat(getComputedStyle(column).paddingRight))]})()`,
+	);
+	assert.ok((gaps[0] ?? -1) >= 0, `dot over its line: ${gaps}`);
+	if (phone) assert.ok((gaps[1] ?? -1) >= 0, `dot over the text: ${gaps}`);
 	assert.equal(await b.evaluate(address), before);
 	await b.screenshot(join(SHOTS, `outline-${phone ? "phone" : "desktop"}.png`));
 	// The reply, not only the title, takes the second tap; with a mouse the title is the link.
