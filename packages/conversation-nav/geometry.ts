@@ -1,11 +1,11 @@
 export type Rect = { left: number; right: number; top: number; bottom: number };
-/** The rail's offset from the reading area's left edge, its width, and the gap kept from the text keyline. */
+/** The rail's offset from the reading area's right edge, its width, and the gap kept from the text keyline. */
 export const RAIL_INSET = 8;
 export const RAIL_WIDTH = 36;
 export const RAIL_GAP = 4;
-/** The smallest left gutter beside the reading area that holds the whole rail without covering text. */
+/** The smallest right gutter beside the reading area that holds the whole rail without covering text. */
 export const RAIL_GUTTER = RAIL_INSET + RAIL_WIDTH + RAIL_GAP;
-/** The column's inline padding needed so the rail keeps its gutter left of the text keyline. */
+/** The column's inline padding needed so the rail keeps its gutter right of the text keyline. */
 export function railPadding(columnLeft: number, scrollerLeft: number, basePadding: number): number {
 	return Math.max(basePadding, Math.ceil(scrollerLeft + RAIL_GUTTER - columnLeft));
 }
@@ -21,8 +21,8 @@ export function placePreview(
 	const center = (anchor.top + anchor.bottom) / 2;
 	const maximumTop = Math.max(viewportTop + margin, viewportTop + viewport.height - height - margin);
 	const top = Math.max(viewportTop + margin, Math.min(maximumTop, center - height / 2));
-	const preferredLeft = anchor.right + 8;
-	const leftCandidate = preferredLeft + width <= viewport.width - margin ? preferredLeft : anchor.left - width - 8;
+	const preferredLeft = anchor.left - width - 8;
+	const leftCandidate = preferredLeft >= margin ? preferredLeft : anchor.right + 8;
 	const left = Math.max(margin, Math.min(Math.max(margin, viewport.width - width - margin), leftCandidate));
 	return { top, left };
 }

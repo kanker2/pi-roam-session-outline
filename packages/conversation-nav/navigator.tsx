@@ -15,7 +15,7 @@ import {
 	useState,
 } from "react";
 import { useDestinationFlash } from "./destination.ts";
-import { placePreview, RAIL_INSET, railPadding } from "./geometry.ts";
+import { placePreview, RAIL_INSET, RAIL_WIDTH, railPadding } from "./geometry.ts";
 import { HelpPanel } from "./help-panel.tsx";
 import { useHistory } from "./history.ts";
 import { Icon } from "./icons.tsx";
@@ -146,7 +146,7 @@ export function Navigator({ session, conversation, root }: Props) {
 				layout.columns = columns;
 			}
 			setPosition((old) => {
-				const next = { left: r.left, top: Math.max(8, r.top), height: r.height, width: r.width };
+				const next = { left: r.left, top: Math.max(8, r.top), height: r.height, width: scroller.clientWidth };
 				return Object.keys(next).every((k) => next[k as keyof typeof next] === old[k as keyof typeof old])
 					? old
 					: next;
@@ -391,10 +391,10 @@ export function Navigator({ session, conversation, root }: Props) {
 		position.height > 160 &&
 		root.getClientRects().length > 0;
 	const style = {
-		"--nav-left": `${position.left + RAIL_INSET}px`,
-		"--reload-left": `${position.left + position.width - 44}px`,
+		"--nav-left": `${position.left + position.width - RAIL_INSET - RAIL_WIDTH}px`,
+		"--reload-left": `${position.left + 12}px`,
 		"--reload-top": `${position.top + 10}px`,
-		"--nav-top": `${position.top + position.height / 2}px`,
+		"--nav-top": `${position.top + 8}px`,
 		"--nav-height": `${Math.min(560, position.height - 48)}px`,
 		"--panel-left": `${dialogPlacement.left}px`,
 		"--panel-top": `${dialogPlacement.top}px`,

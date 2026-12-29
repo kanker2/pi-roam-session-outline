@@ -74,7 +74,6 @@
 	z-index: 30;
 	left: var(--nav-left);
 	top: var(--nav-top);
-	transform: translateY(-50%);
 	width: 36px;
 	max-height: var(--nav-height);
 	display: flex;
@@ -92,7 +91,7 @@
 	border: 1px solid transparent;
 	background: none;
 	border-radius: 8px;
-	color: var(--cn-muted);
+	color: var(--semantic-color-text-link);
 	transition:
 		color 140ms,
 		background 140ms,
@@ -115,7 +114,7 @@
 	flex: 1;
 	min-height: 0;
 	flex-direction: column;
-	align-items: flex-start;
+	align-items: flex-end;
 	width: 36px;
 	max-height: calc(var(--nav-height) - 64px);
 }
@@ -123,22 +122,22 @@
 	position: relative;
 	display: flex;
 	align-items: center;
-	justify-content: flex-start;
+	justify-content: flex-end;
 	flex: 1 1 12px;
 	min-height: 5px;
 	max-height: 24px;
 	width: 36px;
-	padding: 0 0 0 13px;
+	padding: 0 13px 0 0;
 	text-decoration: none;
 	border-radius: 0;
 }
 .tick span {
 	width: 10px;
-	transform-origin: left center;
+	transform-origin: right center;
 	height: 2px;
 	min-height: 2px;
 	border-radius: 0;
-	background: var(--cn-muted);
+	background: var(--semantic-color-text-link);
 	opacity: 0.5;
 	transition:
 		opacity 140ms,
@@ -148,16 +147,14 @@
 .tick:hover span,
 .tick:focus-visible span {
 	opacity: 1;
-	background: var(--cn-text);
 }
 .tick[data-active] span {
-	background: var(--cn-active);
 	opacity: 1;
 }
 .tick[data-saved]::after {
 	content: "";
 	position: absolute;
-	right: 0;
+	left: 0;
 	width: 3px;
 	height: 3px;
 	border-radius: 1px;
@@ -166,8 +163,8 @@
 .preview {
 	position: fixed;
 	z-index: 40;
-	left: calc(var(--nav-left) + 56px);
-	width: min(400px, calc(100vw - var(--nav-left) - 64px));
+	left: 8px;
+	width: min(400px, calc(100vw - 72px));
 	padding: 16px 20px 20px;
 	border: 1px solid var(--cn-line);
 	border-radius: 16px;
@@ -835,7 +832,7 @@
 }
 .railSettings {
 	position: absolute;
-	top: -40px;
+	bottom: -40px;
 	left: 2px;
 	width: 32px;
 	height: 32px;
@@ -843,7 +840,7 @@
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
-	transform: translateY(4px);
+	transform: translateY(-4px);
 	transition:
 		opacity 160ms ease-out,
 		transform 160ms ease-out,
@@ -856,6 +853,9 @@
 	visibility: visible;
 	pointer-events: auto;
 	transform: translateY(0);
+}
+.rail .railSettings {
+	color: var(--semantic-color-text-link);
 }
 .railSettings:hover {
 	border-color: var(--cn-line);
@@ -932,7 +932,7 @@
 	position: absolute;
 	left: 0;
 	right: 0;
-	bottom: -16px;
+	top: -16px;
 	height: 16px;
 }
 .revealHost {

@@ -18,11 +18,11 @@ test("entry placement handles reversed scrolling and tall entries", () => {
 	assert.equal(entryScrollTarget(800, 2000, false, { left: 0, right: 800, top: -30, bottom: 870 }, viewport), 746);
 });
 test("preview center stays on hovered tick for different card heights", () => {
-	const anchor = { left: 20, right: 68, top: 480, bottom: 492 };
+	const anchor = { left: 1372, right: 1420, top: 480, bottom: 492 };
 	for (const height of [80, 140, 220]) {
 		const position = placePreview(anchor, 400, height, { width: 1440, height: 1000 });
 		assert.equal(position.top + height / 2, (anchor.top + anchor.bottom) / 2);
-		assert.equal(position.left, anchor.right + 8);
+		assert.equal(position.left, anchor.left - 408);
 	}
 });
 test("preview follows actual tick movement instead of turn index estimates", () => {
