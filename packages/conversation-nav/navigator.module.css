@@ -197,16 +197,6 @@
 	text-decoration: none;
 	font-weight: 500;
 }
-/* Opened by a tap: the whole card is the second tap. The bookmark stays above. */
-.preview[data-touch] .previewTitle::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-}
-.preview[data-touch] .iconButton {
-	position: relative;
-	z-index: 1;
-}
 .previewTitle:hover {
 	text-decoration: underline;
 	text-underline-offset: 4px;
@@ -1216,4 +1206,14 @@
 	padding: 20px 0;
 	color: var(--cn-secondary);
 	font-size: 12px;
+}
+/* Opened by a tap: the whole card is the second tap. The bookmark stays above. */
+.preview[data-touch] .previewTitle::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+.preview[data-touch] .iconButton {
+	position: relative;
+	z-index: 1;
 }
