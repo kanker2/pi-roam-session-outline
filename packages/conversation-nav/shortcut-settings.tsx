@@ -20,7 +20,6 @@ export function ShortcutSettings() {
 		{ id: "line", title: t("deleteLineCommand") },
 		{ id: "word", title: t("deleteWordCommand") },
 		{ id: "yank", title: t("yankCommand") },
-		{ id: "search", title: t("searchCommand") },
 	] as const;
 	function save() {
 		if (!editing || !candidate || invalid) return;

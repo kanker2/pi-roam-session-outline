@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**This fork** ([kanker2/pi-roam-conversation-nav](https://github.com/kanker2/pi-roam-conversation-nav)) puts the timeline at the top right, in the blue of Pi Roam. The original is [jerrywu001/pi-roam-plugins](https://github.com/jerrywu001/pi-roam-plugins) (MIT). Where this file says left, read right.
+**This fork** ([kanker2/pi-roam-conversation-nav](https://github.com/kanker2/pi-roam-conversation-nav)) puts the timeline at the top right, in the blue of Pi Roam. The original is [jerrywu001/pi-roam-plugins](https://github.com/jerrywu001/pi-roam-plugins) (MIT). Where this file says left, read right. There is no search (no button, window or shortcuts), no settings button and no page-reload button; open the settings from your account preferences. The timeline does not move the chat: on a narrow screen its lines sit at the right edge. It uses the full height; when the lines do not fit, scroll with the wheel, or drag on a phone. On a phone, the first tap on a line shows the message and the second goes to it.
 
 Conversation Toolkit is a native Pi Roam plugin. Use the timeline, search and bookmarks to find the original message; reuse prompts and stash drafts in the composer; set an image or video background on desktop.
 

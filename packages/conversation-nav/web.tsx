@@ -1,6 +1,5 @@
 import { defineFacet, sessionOf, Translations, type WorkspaceId } from "@earendil-works/pi-roam/v1";
 import { createPortal, pageHold, SearchIcon } from "@earendil-works/pi-roam/v1/web";
-import { CodingRailSections } from "@earendil-works/pi-roam/v1/web/coding";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { MainConversationOf, type MainConversationTold, NOT_TOLD } from "@earendil-works/pi-roam/v1/web/sessions";
 import { composerPart } from "@earendil-works/pi-roam/v1/web/transcript";
@@ -12,13 +11,9 @@ import { Navigator } from "./navigator.tsx";
 import { PromptHistory } from "./prompt-history.tsx";
 import { ReloadConfirmation } from "./reload-confirmation.tsx";
 import { NavigationPreferences } from "./settings.tsx";
-import { SettingsEntry } from "./settings-entry.tsx";
 
 export default defineFacet((_host, self) => {
 	pageHold(self, NavigationMount);
-	self.contribute(CodingRailSections, [
-		{ slot: "header", part: "wuchao.conversation-nav.settings-entry", order: 3, component: SettingsEntry },
-	]);
 	composerPart(self, { slot: "footer", part: "wuchao.conversation-nav.prompt-history", component: PromptHistory });
 	composerPart(self, {
 		slot: "footer",
