@@ -60,7 +60,11 @@ export function Navigator({ session, conversation, root }: Props) {
 			const textRight = column && column.right - (Number.parseFloat(getComputedStyle(content!).paddingRight) || 0);
 			setRoomy(textRight !== undefined && r.left + scroller.clientWidth - textRight >= RAIL_GUTTER);
 			setPosition((old) => {
-				const next = { left: r.left, top: Math.max(8, r.top), height: r.height, width: scroller.clientWidth };
+				// Only what shows of the chat's list: below the header, above the message box and a phone's keyboard.
+				const seen = window.visualViewport;
+				const top = Math.max(8, r.top, seen?.offsetTop ?? 0);
+				const bottom = Math.min(r.bottom, seen ? seen.offsetTop + seen.height : window.innerHeight);
+				const next = { left: r.left, top, height: Math.max(0, bottom - top), width: scroller.clientWidth };
 				return Object.keys(next).every((k) => next[k as keyof typeof next] === old[k as keyof typeof old])
 					? old
 					: next;
@@ -92,6 +96,8 @@ export function Navigator({ session, conversation, root }: Props) {
 		scroller.addEventListener("scroll", queue, { passive: true });
 		window.addEventListener("resize", queue);
 		window.addEventListener("scroll", queue, true);
+		window.visualViewport?.addEventListener("resize", queue);
+		window.visualViewport?.addEventListener("scroll", queue);
 		measure();
 		return () => {
 			resize.disconnect();
@@ -99,6 +105,8 @@ export function Navigator({ session, conversation, root }: Props) {
 			scroller.removeEventListener("scroll", queue);
 			window.removeEventListener("resize", queue);
 			window.removeEventListener("scroll", queue, true);
+			window.visualViewport?.removeEventListener("resize", queue);
+			window.visualViewport?.removeEventListener("scroll", queue);
 			cancelAnimationFrame(frame);
 		};
 	}, [scroller, root, history.turns]);
@@ -123,7 +131,8 @@ export function Navigator({ session, conversation, root }: Props) {
 	useEffect(() => {
 		const list = ticks.current;
 		const tick = list?.querySelector<HTMLElement>("[data-active]");
-		if (!list || !tick) return;
+		// Not under an open card: its own scroll would close it.
+		if (!list || !tick || preview) return;
 		const top = tick.offsetTop - list.offsetTop;
 		if (top < list.scrollTop || top + tick.offsetHeight > list.scrollTop + list.clientHeight)
 			list.scrollTop = top - list.clientHeight / 2;
@@ -142,13 +151,11 @@ export function Navigator({ session, conversation, root }: Props) {
 				return;
 			}
 			const box = card.getBoundingClientRect();
-			// Below the header of the chat: the card is part of the session, so what is over the chat is over it.
-			const seen = window.visualViewport?.offsetTop ?? 0;
-			const top = Math.max(seen, position.top - 8);
+			// Between the chat's header and its message box, as the lines.
 			const next = placePreview(anchor.getBoundingClientRect(), box.width, box.height, {
 				width: window.innerWidth,
-				height: (window.visualViewport?.height ?? window.innerHeight) - (top - seen),
-				top,
+				height: position.height + 8,
+				top: position.top - 8,
 			});
 			setPreviewPlacement((old) => (old.top === next.top && old.left === next.left ? old : next));
 		};
@@ -211,6 +218,7 @@ export function Navigator({ session, conversation, root }: Props) {
 		"--nav-left": `${position.left + position.width - RAIL_WIDTH - (roomy ? RAIL_INSET : -5)}px`,
 		"--nav-top": `${position.top + 8}px`,
 		"--nav-height": `${Math.min(560, position.height - 48)}px`,
+		"--nav-room": `${position.height}px`,
 	} as CSSProperties;
 	if (!visible) return null;
 	return (

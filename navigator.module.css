@@ -1,4 +1,6 @@
 .scope {
+	/* Out of the session's flow: as a flex child it takes a gap from the chat, and showing the lines would resize it. */
+	position: absolute;
 	--cn-bg: #252525;
 	--cn-line: #3c3c3a;
 	--cn-text: #e9e8e4;
@@ -120,7 +122,7 @@
 	border-radius: 16px;
 	background: var(--cn-bg);
 	box-shadow: 0 8px 32px #00000018;
-	max-height: calc(100dvh - 16px);
+	max-height: calc(var(--nav-room) - 8px);
 	overflow: auto;
 	animation: previewAppear 120ms ease-out;
 }

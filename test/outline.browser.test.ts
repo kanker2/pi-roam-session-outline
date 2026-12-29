@@ -93,6 +93,16 @@ async function run(viewport: Viewport, phone: boolean, after: (f: () => Promise<
 	);
 	assert.ok((gaps[0] ?? -1) >= 0, `dot over its line: ${gaps}`);
 	if (phone) assert.ok((gaps[1] ?? -1) >= 0, `dot over the text: ${gaps}`);
+	// The lines take no room from the chat: else, at some heights, they show and hide in a loop.
+	const heights = await b.evaluate<number[]>(
+		`(()=>{const list=document.querySelector('[data-transcript-scroller]');const scope=document.querySelector('[data-session-outline]');const shown=list.clientHeight;scope.style.display='none';const hidden=list.clientHeight;scope.style.display='';return [shown,hidden]})()`,
+	);
+	assert.equal(heights[0], heights[1]);
+	// The card ends above the message box.
+	const ends = await b.evaluate<number[]>(
+		`[document.querySelector('${CARD}').getBoundingClientRect().bottom, document.querySelector('[data-transcript-scroller]').getBoundingClientRect().bottom]`,
+	);
+	assert.ok((ends[0] ?? 1) <= (ends[1] ?? 0), `card over the message box: ${ends}`);
 	assert.equal(await b.evaluate(address), before);
 	await b.screenshot(join(SHOTS, `outline-${phone ? "phone" : "desktop"}.png`));
 	// The reply, not only the title, takes the second tap; with a mouse the title is the link.

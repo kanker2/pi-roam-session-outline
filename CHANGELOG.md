@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1]
+
+- Fixed: in a narrow window, at some heights of the message box, the lines and the box flickered. The lines no
+  longer take room from the chat.
+- Fixed: the floating message stays between the chat's header and the message box, also with a phone's keyboard open.
+- Fixed: on a phone with the keyboard open, the first tap showed the message for only a moment.
+
 ## [0.3.0]
 
 - A violet dot on the turns that have a label of `session.tree`, with the labels in the floating message.
