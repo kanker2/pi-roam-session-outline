@@ -136,7 +136,7 @@ Both delete actions prefer deleting the selection. Restore does not use the syst
 
 ## Desktop background
 
-Open **Conversation Toolkit settings → Background → Choose media**. You can also choose an image or MP4 under **Media link**, paste a direct link and click **Apply link**. On HTTPS pages use an HTTPS direct link. Phones do not show the Background tab and do not load background media.
+Open **Conversation Toolkit settings → Background → Choose media**. This fork loads only uploaded files, not web addresses. Phones do not show the Background tab and do not load background media.
 
 | Media | Local upload limit | Notes |
 | --- | --- | --- |
@@ -145,7 +145,7 @@ Open **Conversation Toolkit settings → Background → Choose media**. You can 
 
 | Image preview | Video playback settings |
 | :---: | :---: |
-| ![Image upload and direct-link entry](https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/en/screenshots/background-image.webp) | ![Video background switch and start playback button](https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/en/screenshots/background-video.webp) |
+| ![Image upload](https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/en/screenshots/background-image.webp) | ![Video background switch and start playback button](https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/en/screenshots/background-video.webp) |
 
 If the background is too distracting, lower the media opacity first. If text is still hard to read, raise the mask or card opacity. Effects preview live and are saved automatically in the current browser.
 
@@ -178,7 +178,7 @@ If an orange legacy-policy notice appears, save your draft, click the refresh ic
 
 ## Data and compatibility
 
-General preferences follow your Pi account. Bookmarks, search terms, stashed drafts and backgrounds stay in the browser and do not sync across devices. Uploaded backgrounds are stored in IndexedDB and are not sent as chat attachments; with external links, the browser requests the media directly from the provider.
+General preferences follow your Pi account. Bookmarks, search terms, stashed drafts and backgrounds stay in the browser and do not sync across devices. Uploaded backgrounds are stored in IndexedDB and are not sent as chat attachments.
 
 Supports Simplified Chinese, English and German, and follows Pi's light and dark themes. Built with Pi Roam SDK 1.11.0, compatible with `^1.10.0`. Some features depend on host UI markers. Screenshots come from a demo conversation in an isolated environment.
 

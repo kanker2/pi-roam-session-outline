@@ -27,10 +27,6 @@ export const backgroundEn = {
 	backgroundEnabled: "Background enabled",
 	backgroundDisabled: "Background paused",
 	backgroundFormats: "JPG / PNG / WebP / GIF up to 12 MB · MP4 up to 100 MB",
-	backgroundUrl: "Media link",
-	backgroundUrlType: "Link media type",
-	backgroundImage: "Image",
-	backgroundApplyUrl: "Apply link",
 	backgroundEnable: "Enable background",
 	backgroundMotion: "Play video background",
 	backgroundVideoHint:
@@ -51,14 +47,12 @@ export const backgroundEn = {
 	backgroundAutoSave: "Live preview · saved locally",
 	backgroundLocalHint:
 		"Media and effects stay in this browser, separate from chat attachments. They do not automatically sync to other devices.",
-	backgroundRemoteHint: "A remote link is loaded directly by your browser; its provider receives the media request.",
 	backgroundFormatError:
 		"Choose a JPG, PNG, WebP, GIF or MP4 file. SVG and other formats are not accepted for uploads.",
 	backgroundSizeError: "Choose an image no larger than 12 MB.",
 	backgroundVideoSizeError: "Choose an MP4 no larger than 100 MB.",
 	backgroundDimensionsError: "This media is too large. Use a frame with no more than 32 megapixels.",
-	backgroundDecodeError:
-		"This browser could not decode the media. For video, try an H.264 MP4; for links, check that the address opens a media file directly.",
+	backgroundDecodeError: "This browser could not decode the media. For video, try an H.264 MP4.",
 	backgroundStorageError:
 		"Unable to save or remove local media. Check available space and this site’s storage permissions.",
 	backgroundMissingError: "The locally saved media is missing. Upload it again or clear the background.",
@@ -72,7 +66,7 @@ export const backgroundEn = {
 };
 export const backgroundZh = {
 	backgroundDesktopOnly: "背景目前仅支持带鼠标或触控板的 PC 桌面布局。手机 H5 不加载背景，也不沿用 PC 配置。",
-	backgroundPolicyError: "此页面仍沿用旧媒体安全策略，请在插件更新后刷新页面，再尝试上传或应用链接。",
+	backgroundPolicyError: "此页面仍沿用旧媒体安全策略，请在插件更新后刷新页面，再尝试上传。",
 	backgroundSavingMedia: "正在保存到本地…",
 	backgroundReadError: "无法读取所选文件，请重新选择并允许文件访问，保存完成前不要移动或删除原文件。",
 	backgroundChromeOpacity: "侧栏与顶栏不透明度",
@@ -95,10 +89,6 @@ export const backgroundZh = {
 	backgroundEnabled: "背景已启用",
 	backgroundDisabled: "背景已停用",
 	backgroundFormats: "JPG / PNG / WebP / GIF 最大 12 MB · MP4 最大 100 MB",
-	backgroundUrl: "媒体链接",
-	backgroundUrlType: "链接类型",
-	backgroundImage: "图片",
-	backgroundApplyUrl: "应用链接",
 	backgroundEnable: "启用背景",
 	backgroundMotion: "播放视频背景",
 	backgroundVideoHint:
@@ -117,12 +107,11 @@ export const backgroundZh = {
 	backgroundResetEffects: "恢复默认效果",
 	backgroundAutoSave: "实时预览 · 本地自动保存",
 	backgroundLocalHint: "媒体和效果只保存在本浏览器，不会作为聊天附件发送，也不会自动同步到其他设备。",
-	backgroundRemoteHint: "外链由浏览器直接加载，图片或视频提供方会收到媒体请求。",
 	backgroundFormatError: "请选择 JPG、PNG、WebP、GIF 或 MP4 文件，上传不接受 SVG 或其他格式。",
 	backgroundSizeError: "请选择不超过 12 MB 的图片。",
 	backgroundVideoSizeError: "请选择不超过 100 MB 的 MP4。",
 	backgroundDimensionsError: "媒体尺寸过大，请使用单帧不超过 3200 万像素的文件。",
-	backgroundDecodeError: "浏览器无法解码该媒体。视频建议使用 H.264 MP4；外链需直接指向图片或视频文件。",
+	backgroundDecodeError: "浏览器无法解码该媒体。视频建议使用 H.264 MP4。",
 	backgroundStorageError: "浏览器未能保存或清理本地媒体，请检查可用空间与站点存储权限。",
 	backgroundMissingError: "本地保存的媒体已丢失，请重新上传或清除背景。",
 	backgroundUrlError: "请输入不含用户名或密码的 HTTP(S) 媒体直链；HTTPS 页面需要使用 HTTPS 媒体。",
@@ -161,10 +150,6 @@ export const backgroundDe = {
 	backgroundEnabled: "Hintergrund aktiv",
 	backgroundDisabled: "Hintergrund aus",
 	backgroundFormats: "JPG / PNG / WebP / GIF bis 12 MB · MP4 bis 100 MB",
-	backgroundUrl: "Medienlink",
-	backgroundUrlType: "Medientyp des Links",
-	backgroundImage: "Bild",
-	backgroundApplyUrl: "Link anwenden",
 	backgroundEnable: "Hintergrund aktivieren",
 	backgroundMotion: "Videohintergrund abspielen",
 	backgroundVideoHint:
@@ -185,13 +170,12 @@ export const backgroundDe = {
 	backgroundAutoSave: "Live-Vorschau · lokal gespeichert",
 	backgroundLocalHint:
 		"Medien und Effekte bleiben in diesem Browser und sind keine Chat-Anhänge. Keine automatische Synchronisierung mit anderen Geräten.",
-	backgroundRemoteHint: "Externe Links werden direkt vom Browser geladen; der Anbieter erhält die Medienanfrage.",
 	backgroundFormatError: "JPG, PNG, WebP, GIF oder MP4 wählen. SVG und andere Upload-Formate werden nicht angenommen.",
 	backgroundSizeError: "Ein Bild bis 12 MB wählen.",
 	backgroundVideoSizeError: "Ein MP4 bis 100 MB wählen.",
 	backgroundDimensionsError: "Das Medium ist zu groß. Höchstens 32 Megapixel pro Bild verwenden.",
 	backgroundDecodeError:
-		"Der Browser kann das Medium nicht decodieren. H.264-MP4 versuchen oder einen direkten Medienlink prüfen.",
+		"Der Browser kann das Medium nicht decodieren. H.264-MP4 versuchen.",
 	backgroundStorageError:
 		"Lokale Medien konnten nicht gespeichert oder entfernt werden. Speicherplatz und Website-Berechtigungen prüfen.",
 	backgroundMissingError: "Das lokale Medium fehlt. Erneut hochladen oder den Hintergrund entfernen.",

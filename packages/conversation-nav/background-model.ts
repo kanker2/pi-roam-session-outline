@@ -44,22 +44,6 @@ export const DEFAULT_BACKGROUND: BackgroundSettings = {
 	wallpaperBlur: 0,
 	fit: "cover",
 };
-export function normalizeImageUrl(raw: string, securePage = false): string | undefined {
-	try {
-		const url = new URL(raw.trim());
-		if (
-			!["http:", "https:"].includes(url.protocol) ||
-			url.username ||
-			url.password ||
-			url.href.length > 2048 ||
-			(securePage && url.protocol !== "https:")
-		)
-			return;
-		return url.href;
-	} catch {
-		return;
-	}
-}
 export function parseBackground(value: unknown): BackgroundSettings | undefined {
 	// Additive migration: preserve the selected media and every existing effect.
 	const candidate =
@@ -68,7 +52,8 @@ export function parseBackground(value: unknown): BackgroundSettings | undefined 
 			: value;
 	if (checkValue(BackgroundSchema, candidate) !== undefined) return;
 	const settings = candidate as BackgroundSettings;
-	if (settings.source?.kind === "url" && !normalizeImageUrl(settings.source.url)) return;
+	// Web addresses are no longer loaded: drop one that was saved before, keep the effects.
+	if (settings.source?.kind === "url") return { ...settings, enabled: false, source: null };
 	return settings;
 }
 /** Sniff raster/MP4 headers, then validate with browser decoding. Never trust the file extension. */

@@ -11,10 +11,9 @@ import {
 	rollbackBackgroundAsset,
 	saveBackgroundAsset,
 	useBackgroundMedia,
-	validateBackgroundMedia,
 } from "./background-assets.ts";
 import { useReducedBackgroundMotion } from "./background-host.tsx";
-import { type BackgroundSettings, DEFAULT_BACKGROUND, normalizeImageUrl } from "./background-model.ts";
+import { type BackgroundSettings, DEFAULT_BACKGROUND } from "./background-model.ts";
 import { useBackgroundSettings } from "./background-state.ts";
 import { Icon } from "./icons.tsx";
 import { messages } from "./messages.ts";
@@ -35,10 +34,6 @@ export function BackgroundEditor({ active }: { active: boolean }) {
 	const [savingMedia, setSavingMedia] = useState(false);
 	const [error, setError] = useState<BackgroundErrorCode>();
 	const [storageWarning, setStorageWarning] = useState(false);
-	const [url, setUrl] = useState(settings.source?.kind === "url" ? settings.source.url : "");
-	const [urlMedia, setUrlMedia] = useState<"image" | "video">(
-		settings.source?.kind === "url" ? settings.source.media : "image",
-	);
 	const id = useId();
 	useEffect(
 		() => () => {
@@ -107,46 +102,11 @@ export function BackgroundEditor({ active }: { active: boolean }) {
 			if (run === operation.current) setBusy(false);
 		}
 	}
-	async function applyUrl() {
-		if (!person || busy) return;
-		setUploadName("");
-		setSavingMedia(false);
-		const normalized = normalizeImageUrl(url, window.location.protocol === "https:");
-		if (!normalized) {
-			setError("url");
-			return;
-		}
-		const run = ++operation.current;
-		abort.current?.abort();
-		const controller = new AbortController();
-		abort.current = controller;
-		setBusy(true);
-		setError(undefined);
-		try {
-			await validateBackgroundMedia(normalized, urlMedia === "video", controller.signal);
-			if (run !== operation.current) return;
-			const persisted = commit((old) => {
-				return {
-					...old,
-					source: { kind: "url", id: uuidv7(), url: normalized, media: urlMedia },
-					enabled: true,
-				};
-			});
-			setUrl(normalized);
-			if (persisted) void clearBackgroundAssets(person).catch(() => {});
-		} catch (reason) {
-			if (run === operation.current) setError(backgroundError(reason));
-		} finally {
-			if (run === operation.current) setBusy(false);
-		}
-	}
 	async function clear() {
 		operation.current++;
 		abort.current?.abort();
 		setBusy(false);
 		setError(undefined);
-		setUrl("");
-		setUrlMedia("image");
 		commit((old) => ({ ...old, enabled: false, source: null }));
 		if (person) {
 			try {
@@ -350,46 +310,6 @@ export function BackgroundEditor({ active }: { active: boolean }) {
 				</output>
 			</div>
 			<p className={styles.hint}>{t("backgroundFormats")}</p>
-			<label className={styles.fieldLabel} htmlFor={`${id}-url`}>
-				{t("backgroundUrl")}
-			</label>
-			<div className={styles.urlRow}>
-				<select
-					aria-label={t("backgroundUrlType")}
-					value={urlMedia}
-					onChange={(event) => setUrlMedia(event.target.value as "image" | "video")}
-				>
-					<option value="image">{t("backgroundImage")}</option>
-					<option value="video">MP4</option>
-				</select>
-				<input
-					id={`${id}-url`}
-					type="url"
-					value={url}
-					placeholder="https://…"
-					onChange={(event) => {
-						setUrl(event.target.value);
-						if (/\.mp4(?:[?#]|$)/i.test(event.target.value)) setUrlMedia("video");
-					}}
-					onKeyDown={(event) => {
-						if (event.key === "Enter") {
-							event.preventDefault();
-							void applyUrl();
-						}
-					}}
-				/>
-				<button
-					type="button"
-					className={styles.secondaryButton}
-					disabled={busy || !url.trim()}
-					onClick={() => {
-						void applyUrl();
-					}}
-				>
-					{t("backgroundApplyUrl")}
-				</button>
-			</div>
-
 			<label className={styles.toggleRow}>
 				<span>{t("backgroundEnable")}</span>
 				<input
@@ -484,7 +404,6 @@ export function BackgroundEditor({ active }: { active: boolean }) {
 				<span>{t("backgroundAutoSave")}</span>
 			</div>
 			<p className={styles.hint}>{t("backgroundLocalHint")}</p>
-			{settings.source?.kind === "url" && <p className={styles.hint}>{t("backgroundRemoteHint")}</p>}
 		</section>
 	);
 }

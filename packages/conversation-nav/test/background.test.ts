@@ -2,13 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { backgroundError, prepareBackgroundFile, validateBackgroundMedia } from "../background-assets.ts";
-import {
-	backgroundDesktopEligible,
-	backgroundMime,
-	DEFAULT_BACKGROUND,
-	normalizeImageUrl,
-	parseBackground,
-} from "../background-model.ts";
+import { backgroundDesktopEligible, backgroundMime, DEFAULT_BACKGROUND, parseBackground } from "../background-model.ts";
 
 test("background transparency is conversation-scoped and overlays restore opaque theme tokens", () => {
 	const css = readFileSync(new URL("../background.module.css", import.meta.url), "utf8");
@@ -66,34 +60,18 @@ test("background defaults are disabled and local configuration validates", () =>
 	])
 		assert.equal(parseBackground({ ...DEFAULT_BACKGROUND, ...patch }), undefined);
 });
-test("background URL validation rejects active, credentialed, oversized and mixed-content URLs", () => {
-	assert.equal(normalizeImageUrl(" https://example.com/bg.mp4 "), "https://example.com/bg.mp4");
-	assert.equal(normalizeImageUrl("http://example.com/bg.png", false), "http://example.com/bg.png");
-	for (const raw of [
-		"javascript:alert(1)",
-		"data:image/png;base64,AA==",
-		"file:///etc/passwd",
-		"blob:https://example.com/id",
-		"https://user:password@example.com/bg.png",
-		`https://example.com/${"x".repeat(2048)}`,
-	])
-		assert.equal(normalizeImageUrl(raw), undefined);
-	assert.equal(normalizeImageUrl("http://example.com/bg.png", true), undefined);
-});
-test("image and MP4 metadata validate without putting media bytes in preferences", () => {
+test("a saved web address is dropped, not loaded, and the effects stay", () => {
 	const url = { kind: "url", id: "clip", url: "https://example.com/clip.mp4", media: "video" };
-	assert.ok(parseBackground({ ...DEFAULT_BACKGROUND, enabled: true, source: url }));
+	assert.deepEqual(parseBackground({ ...DEFAULT_BACKGROUND, enabled: true, mask: 40, source: url }), {
+		...DEFAULT_BACKGROUND,
+		mask: 40,
+	});
 	assert.ok(
 		parseBackground({
 			...DEFAULT_BACKGROUND,
 			source: { kind: "upload", id: "local-clip", name: "clip.mp4", mime: "video/mp4" },
 		}),
 	);
-	assert.equal(
-		parseBackground({ ...DEFAULT_BACKGROUND, source: { ...url, url: "https://u:p@example.com/bg.png" } }),
-		undefined,
-	);
-	assert.equal(parseBackground({ ...DEFAULT_BACKGROUND, source: { ...url, media: "html" } }), undefined);
 });
 test("accepted file containers are sniffed, not trusted by filename", () => {
 	assert.equal(backgroundMime(new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])), "image/png");
