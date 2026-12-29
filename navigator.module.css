@@ -105,6 +105,10 @@
 		background 140ms,
 		transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+/* The session forks within this turn: the orange of Pi Roam's data colours, as its boards use it. */
+.tick[data-fork] span {
+	background: var(--semantic-color-background-fill-data-viz-200);
+}
 .tick:hover span,
 .tick:focus-visible span {
 	opacity: 1;

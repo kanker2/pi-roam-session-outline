@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.0]
+
+- With a `session.tree` that shares where the session forks (`session.tree.forks-at`), the line of a turn with a
+  fork is orange.
+
 ## [0.3.1]
 
 - Fixed: in a narrow window, at some heights of the message box, the lines and the box flickered. The lines no

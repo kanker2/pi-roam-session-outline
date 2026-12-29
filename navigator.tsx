@@ -12,12 +12,13 @@ import {
 	useState,
 } from "react";
 import { useDestinationFlash } from "./destination.ts";
+import { useForks } from "./forks.ts";
 import { placePreview, RAIL_GUTTER, RAIL_INSET, RAIL_WIDTH } from "./geometry.ts";
 import { useHistory } from "./history.ts";
 import { useLabels } from "./labels.ts";
 import { MarkDot, MarkLine, requestsByTurn } from "./marks.tsx";
 import { messages as texts } from "./messages.ts";
-import { type Turn, turnIndexAt } from "./model.ts";
+import { forkedTurns, type Turn, turnIndexAt } from "./model.ts";
 import styles from "./navigator.module.css";
 
 type Props = { session: SessionId; conversation: ConversationKey; root: HTMLElement };
@@ -208,6 +209,7 @@ export function Navigator({ session, conversation, root }: Props) {
 			labels.set(turn, [...(labels.get(turn) ?? []), label]);
 		}
 	}
+	const forked = forkedTurns(history.turns, history.entries, useForks(session));
 	const visible =
 		history.available &&
 		Boolean(link) &&
@@ -257,6 +259,7 @@ export function Navigator({ session, conversation, root }: Props) {
 									} as CSSProperties
 								}
 								data-active={turn.id === active ? "" : undefined}
+								data-fork={forked.has(turn.id) ? "" : undefined}
 								aria-label={t("turnLabel", turn.number, turn.text.slice(0, 80))}
 								aria-current={turn.id === active ? "step" : undefined}
 								onFocus={(event) => {

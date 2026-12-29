@@ -70,3 +70,19 @@ export function turnIndexAt(turns: readonly Turn[], entry: number): number {
 	}
 	return Math.max(0, lo - 1);
 }
+
+/**
+ * The turns with a fork: an entry of theirs, of the current path, is one. `path` is that path's entries: the ids of
+ * other branches lie between them. An entry before the first turn, and 0, belong to none.
+ */
+export function forkedTurns(
+	turns: readonly Turn[],
+	path: readonly { id: number }[],
+	forks: readonly number[],
+): Set<number> {
+	const out = new Set<number>();
+	if (!forks.length || !turns.length) return out;
+	const at = new Set(forks);
+	for (const { id } of path) if (at.has(id) && id >= turns[0]!.id) out.add(turns[turnIndexAt(turns, id)]!.id);
+	return out;
+}
