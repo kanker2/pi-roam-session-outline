@@ -25,6 +25,19 @@ export default async ({ b, phone, step, shot, say }: Try) => {
 		await b.wait(`document.querySelectorAll('${lines}').length >= 2`);
 		await shot("lines");
 	});
+	// Only with session.tree beside it: the last question asked again forks the session just before it.
+	const again = `[...document.querySelectorAll('[data-tree-actions="prompt"] button[aria-label="Continue from here"]')].at(-1)`;
+	if (await b.evaluate(`!!document.querySelector('[data-tree-actions]')`)) {
+		await step("colour the line of a fork", async () => {
+			if (!phone) {
+				await b.evaluate(`${again}.click()`);
+				await b.wait(`document.querySelectorAll('${lines}').length === 2`);
+				await say("");
+			}
+			await b.wait(`document.querySelector('${lines}:nth-last-of-type(2)[data-fork]')`);
+			await shot("fork");
+		});
+	}
 	await step("show the message of a line", async () => {
 		const events = phone ? ["pointerover", "pointerdown", "pointerup"] : ["pointerover", "pointerenter"];
 		await b.evaluate(
