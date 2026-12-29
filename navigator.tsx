@@ -1,4 +1,4 @@
-import type { SessionId } from "@earendil-works/pi-roam/v1";
+import type { RequestId, SessionId } from "@earendil-works/pi-roam/v1";
 import type { ConversationKey } from "@earendil-works/pi-roam/v1/harness";
 import { useComponent, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { TranscriptEntryLink } from "@earendil-works/pi-roam/v1/web/transcript";
@@ -16,7 +16,7 @@ import { useForks } from "./forks.ts";
 import { placePreview, RAIL_GUTTER, RAIL_INSET, RAIL_WIDTH } from "./geometry.ts";
 import { useHistory } from "./history.ts";
 import { useLabels } from "./labels.ts";
-import { MarkDot, MarkLine, requestsByTurn } from "./marks.tsx";
+import { MarkDot, MarkLine } from "./marks.tsx";
 import { messages as texts } from "./messages.ts";
 import { forkedTurns, type Turn, turnIndexAt } from "./model.ts";
 import styles from "./navigator.module.css";
@@ -197,19 +197,17 @@ export function Navigator({ session, conversation, root }: Props) {
 		if (touching.current) return;
 		previewTimer.current = setTimeout(() => setPreview(undefined), 160);
 	}
-	const requests = requestsByTurn(history.entries, history.turns);
 	// Only the entries of this conversation: a label on another branch belongs to no line here.
 	const labels = new Map<number, string[]>();
 	const all = useLabels(session);
-	if (all.length && history.turns.length) {
-		const here = new Set<number>(history.entries.map((entry) => entry.id));
+	if (all.length) {
+		const turnOf = new Map(history.turns.flatMap((turn) => turn.entries.map((entry) => [entry, turn.id] as const)));
 		for (const { entry, label } of all) {
-			if (!here.has(entry)) continue;
-			const turn = history.turns[turnIndexAt(history.turns, entry)]!.id;
-			labels.set(turn, [...(labels.get(turn) ?? []), label]);
+			const turn = turnOf.get(entry);
+			if (turn !== undefined) labels.set(turn, [...(labels.get(turn) ?? []), label]);
 		}
 	}
-	const forked = forkedTurns(history.turns, history.entries, useForks(session));
+	const forked = forkedTurns(history.turns, useForks(session));
 	const visible =
 		history.available &&
 		Boolean(link) &&
@@ -289,8 +287,8 @@ export function Navigator({ session, conversation, root }: Props) {
 							>
 								<span />
 								{labels.has(turn.id) && <i className={styles.labelDot} />}
-								{requests.get(turn.id)?.map((request) => (
-									<MarkDot key={request} request={request} />
+								{turn.requests.map((request) => (
+									<MarkDot key={request} request={request as RequestId} />
 								))}
 							</a>
 						)),
@@ -335,8 +333,8 @@ export function Navigator({ session, conversation, root }: Props) {
 							))}
 						</p>
 					)}
-					{requests.get(preview.id)?.map((request) => (
-						<MarkLine key={request} request={request} />
+					{preview.requests.map((request) => (
+						<MarkLine key={request} request={request as RequestId} />
 					))}
 				</section>
 			)}

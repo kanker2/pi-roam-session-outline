@@ -1,8 +1,11 @@
 {
 	"name": "pi-roam-session-outline",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"description": "One line per message of yours at the edge of the chat: hover or tap to read it, click or tap again to go to it.",
 	"type": "module",
+	"exports": {
+		"./contract": "./contract.ts"
+	},
 	"license": "MIT",
 	"engines": {
 		"node": ">=26.15.1"

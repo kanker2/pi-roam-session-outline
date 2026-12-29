@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0]
+
+- The server reads the conversation and sends the page one row per message of yours, not the whole conversation
+  (on a long session, tens of kilobytes instead of megabytes). All lines, with their turn numbers, show at once, and
+  only what changed is sent after that. The plugin now has a part on the server.
+- The floating message has the first 300 characters of the message and of the reply.
+- The rows are published as `session.outline.turns`, version 1 (`contract.ts`).
+
 ## [0.4.0]
 
 - With a `session.tree` that shares where the session forks (`session.tree.forks-at`), the line of a turn with a

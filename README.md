@@ -37,14 +37,15 @@ Then reload the page. If you have `wuchao.conversation-nav`, remove it first, or
 
 ## Limits
 
-- Older messages load 1.5 seconds after you open a session. Until then, the outline shows only the recent messages.
-- To draw all the lines, the plugin reads the whole conversation from your server, 100 entries at a time.
+- The floating message has the first 300 characters of the message and of the reply.
 - Dots show only requests of the main conversation, not of subagents. For a form with several questions, the message shows the questions but not your answers.
 - Pi Roam has no plugin slot beside the chat, so the plugin finds the chat by the marks in the page. A Pi Roam update can break this.
 
 ## Permissions and privacy
 
-The plugin runs in the page only. It reads the conversation that you have open, with your access. It stores nothing and it sends nothing to other services.
+The plugin has a part on your server and a part in the page. The server part reads the conversation that you have open and sends the page one row for each message of yours: the message and the reply (the first 300 characters of each), the time, and the ids of the turn's entries and requests. Only people who may read the session get the rows. It stores nothing and it sends nothing to other services.
+
+Other plugins can read the same rows through `session.outline.turns` (version 1, `contract.ts`).
 
 ## Development
 
