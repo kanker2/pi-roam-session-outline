@@ -27,7 +27,7 @@ This is a reduced version of the Conversation Navigator of [jerrywu001/pi-roam-p
 You need Pi Roam 1.10.0 or later.
 
 ```sh
-pi-roam install git:github.com/kanker2/pi-roam-session-outline
+pi-roam plugin install git:github.com/kanker2/pi-roam-session-outline
 ```
 
 Then reload the page. If you have `wuchao.conversation-nav`, remove it first, or you see two sets of lines.
