@@ -100,6 +100,16 @@ async function run(viewport: Viewport, phone: boolean, after: (f: () => Promise<
 		`(()=>{const r=document.querySelector('${CARD} ${phone ? "p" : "a"}').getBoundingClientRect();document.elementFromPoint(r.left+r.width/2,r.top+r.height/2).closest('a').click()})()`,
 	);
 	await b.wait(`!document.querySelector('${CARD}') && ${address} !== ${JSON.stringify(before)}`);
+	if (phone) {
+		// With the sidebar open, a tap where a line is goes to the sidebar.
+		const onLine = `(()=>{const r=document.querySelector('${NAV} a').getBoundingClientRect();return !!document.elementFromPoint(r.right-16,r.top+r.height/2)?.closest('[data-session-outline]')})()`;
+		assert.equal(await b.evaluate(onLine), true);
+		await b.click('[aria-label="Projects and sessions"]');
+		await b.wait(`document.querySelector('[role="dialog"]')`);
+		await b.settled('[role="dialog"]');
+		assert.equal(await b.evaluate(onLine), false);
+		await b.screenshot(join(SHOTS, "outline-sidebar.png"));
+	}
 	assert.deepEqual(b.errors, []);
 }
 

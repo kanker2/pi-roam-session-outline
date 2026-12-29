@@ -55,7 +55,8 @@
 }
 .rail {
 	position: fixed;
-	z-index: 30;
+	/* Above the chat only: a drawer or a dialog, later in the page, covers the lines and takes their taps. */
+	z-index: 0;
 	left: var(--nav-left);
 	top: var(--nav-top);
 	width: 44px;
@@ -111,7 +112,7 @@
 }
 .preview {
 	position: fixed;
-	z-index: 40;
+	z-index: 1;
 	left: 8px;
 	width: min(400px, calc(100vw - 72px));
 	padding: 16px 20px 20px;

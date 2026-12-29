@@ -142,10 +142,13 @@ export function Navigator({ session, conversation, root }: Props) {
 				return;
 			}
 			const box = card.getBoundingClientRect();
+			// Below the header of the chat: the card is part of the session, so what is over the chat is over it.
+			const seen = window.visualViewport?.offsetTop ?? 0;
+			const top = Math.max(seen, position.top - 8);
 			const next = placePreview(anchor.getBoundingClientRect(), box.width, box.height, {
 				width: window.innerWidth,
-				height: window.visualViewport?.height ?? window.innerHeight,
-				top: window.visualViewport?.offsetTop ?? 0,
+				height: (window.visualViewport?.height ?? window.innerHeight) - (top - seen),
+				top,
 			});
 			setPreviewPlacement((old) => (old.top === next.top && old.left === next.left ? old : next));
 		};

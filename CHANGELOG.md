@@ -4,6 +4,7 @@
 
 - A violet dot on the turns that have a label of `session.tree`, with the labels in the floating message.
 - Fainter dots, which move with the wave of the lines.
+- A sidebar or a dialog over the chat covers the lines: they take no taps.
 - On a narrow screen the chat leaves room for the lines and dots.
 
 ## [0.2.0]

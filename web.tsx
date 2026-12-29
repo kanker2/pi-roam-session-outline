@@ -58,7 +58,8 @@ function SessionNavigation({ mount }: { mount: Mount }) {
 			{told.main !== undefined &&
 				createPortal(
 					<Navigator key={told.main} session={session} conversation={told.main} root={mount.element} />,
-					document.body,
+					// Inside the session, not the body: what the page lays over the chat (a sidebar) covers the lines too.
+					mount.element,
 				)}
 		</>
 	);
