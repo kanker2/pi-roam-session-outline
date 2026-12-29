@@ -174,8 +174,7 @@ export const backgroundDe = {
 	backgroundSizeError: "Ein Bild bis 12 MB wählen.",
 	backgroundVideoSizeError: "Ein MP4 bis 100 MB wählen.",
 	backgroundDimensionsError: "Das Medium ist zu groß. Höchstens 32 Megapixel pro Bild verwenden.",
-	backgroundDecodeError:
-		"Der Browser kann das Medium nicht decodieren. H.264-MP4 versuchen.",
+	backgroundDecodeError: "Der Browser kann das Medium nicht decodieren. H.264-MP4 versuchen.",
 	backgroundStorageError:
 		"Lokale Medien konnten nicht gespeichert oder entfernt werden. Speicherplatz und Website-Berechtigungen prüfen.",
 	backgroundMissingError: "Das lokale Medium fehlt. Erneut hochladen oder den Hintergrund entfernen.",
