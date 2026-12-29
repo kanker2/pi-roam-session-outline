@@ -213,3 +213,28 @@
 	position: absolute;
 	inset: 0;
 }
+.dot {
+	position: absolute;
+	left: 2px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+}
+.dot[data-mark="waiting"] {
+	z-index: 1;
+	background: #f97316;
+}
+.dot[data-mark="answered"] {
+	background: #22c55e;
+}
+.mark {
+	margin: 8px 0 0;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+.mark[data-mark="waiting"] strong {
+	color: #f97316;
+}
+.mark[data-mark="answered"] strong {
+	color: #22c55e;
+}

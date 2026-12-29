@@ -14,6 +14,7 @@ import {
 import { useDestinationFlash } from "./destination.ts";
 import { placePreview, RAIL_GUTTER, RAIL_INSET, RAIL_WIDTH } from "./geometry.ts";
 import { useHistory } from "./history.ts";
+import { MarkDot, MarkLine, requestsByTurn } from "./marks.tsx";
 import { messages as texts } from "./messages.ts";
 import { type Turn, turnIndexAt } from "./model.ts";
 import styles from "./navigator.module.css";
@@ -184,6 +185,7 @@ export function Navigator({ session, conversation, root }: Props) {
 		if (touching.current) return;
 		previewTimer.current = setTimeout(() => setPreview(undefined), 160);
 	}
+	const requests = requestsByTurn(history.entries, history.turns);
 	const visible =
 		history.available &&
 		Boolean(link) &&
@@ -257,6 +259,9 @@ export function Navigator({ session, conversation, root }: Props) {
 										transform: `scaleX(${hovered === undefined ? 1 : 1 + 1.1 * Math.exp(-((index - hovered) ** 2) / 2.88)})`,
 									}}
 								/>
+								{requests.get(turn.id)?.map((request) => (
+									<MarkDot key={request} request={request} />
+								))}
 							</a>
 						)),
 					)}
@@ -292,6 +297,9 @@ export function Navigator({ session, conversation, root }: Props) {
 						</a>
 					))}
 					<p className={styles.previewReply}>{preview.reply || t("noReply")}</p>
+					{requests.get(preview.id)?.map((request) => (
+						<MarkLine key={request} request={request} />
+					))}
 				</section>
 			)}
 		</div>

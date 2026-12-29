@@ -5,6 +5,8 @@ const DATE: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", hour:
 const time = (at: number) => (at ? formatTime(at, DATE) : "");
 export const messages = outlinePlugin.messages({
 	en: {
+		waiting: "Waiting for your answer",
+		answered: "Answered",
 		navigation: "Conversation navigation",
 		turnLabel: (n: number, text: string) => `Turn ${n}: ${text}`,
 		preview: "Turn preview",
@@ -13,6 +15,8 @@ export const messages = outlinePlugin.messages({
 		time,
 	},
 	"zh-Hans": {
+		waiting: "等待你的回答",
+		answered: "已回答",
 		navigation: "会话导航",
 		turnLabel: (n: number, text: string) => `第 ${n} 轮：${text}`,
 		preview: "轮次预览",
@@ -21,6 +25,8 @@ export const messages = outlinePlugin.messages({
 		time,
 	},
 	de: {
+		waiting: "Wartet auf deine Antwort",
+		answered: "Beantwortet",
 		navigation: "Gesprächsnavigation",
 		turnLabel: (n: number, text: string) => `Beitrag ${n}: ${text}`,
 		preview: "Beitragsvorschau",

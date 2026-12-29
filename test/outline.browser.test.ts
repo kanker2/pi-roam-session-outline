@@ -8,6 +8,7 @@ import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import {
 	BROWSER_SKIP,
+	callsAnswer,
 	DESKTOP,
 	ids,
 	openPage,
@@ -28,6 +29,7 @@ const TURNS = [
 	["What should we pack?", "A rain jacket, walking shoes and a warm layer for the evenings."],
 	["Make a short checklist from that.", "Jacket, shoes, sweater, charger, tickets."],
 ] as const;
+const ASK = 'return await tools.pi__things__workspace__ask({ question: "Which day?", choices: ["Monday", "Friday"] });';
 const NAV = "[data-session-outline] nav";
 const CARD = "[data-session-outline] section";
 
@@ -42,7 +44,9 @@ async function run(viewport: Viewport, phone: boolean, after: (f: () => Promise<
 	after(() => page.close(ctx));
 	const { server, as, browser: b } = page;
 	const pi = await server.host.root(async (c) => (await c.get(Things, {})).pi({}, c), ctx);
-	const script = TURNS.map(([, reply]) => reply);
+	// The second turn asks a question with Pi Roam's own tool, then replies.
+	const ask = callsAnswer([{ tool: "codemode", args: { code: ASK } }]);
+	const script = TURNS.flatMap(([, reply], i) => (i === 1 ? [ask, reply] : [reply]));
 	const provider = await testModelProvider(server, { workspace: pi, by: as, script }, ctx);
 	const model = { provider, model: ids.model("faux-1"), thinking: "off" } as const;
 	const { workspace } = await server.host.root(
@@ -63,11 +67,22 @@ async function run(viewport: Viewport, phone: boolean, after: (f: () => Promise<
 		await b.wait(`document.body.innerText.includes(${JSON.stringify(reply)})`);
 	}
 	await b.wait(`document.querySelectorAll('${NAV} a').length === ${TURNS.length}`);
+	await b.wait(`document.querySelector('${NAV} a:nth-of-type(2) [data-mark="waiting"]')`);
+	assert.equal(await b.evaluate(`document.querySelectorAll('${NAV} [data-mark]').length`), 1);
+	// Its card shows what is asked; answering in the chat turns the dot.
+	await b.evaluate(
+		`[...document.querySelectorAll('[data-transcript-scroller] button, [data-transcript-scroller] label')].find((e) => e.textContent.trim() === 'Monday').click()`,
+	);
+	await new Promise((resolve) => setTimeout(resolve, 500));
+	await b.evaluate(
+		`[...document.querySelectorAll('[data-transcript-scroller] button')].find((e) => /^(Send|Answer|Submit)/.test(e.textContent.trim()))?.click()`,
+	);
+	await b.wait(`document.querySelector('${NAV} a:nth-of-type(2) [data-mark="answered"]')`);
 	const address = "location.pathname + location.search";
 	const before = await b.evaluate<string>(address);
 	const events = phone ? ["pointerover", "pointerdown", "pointerup"] : ["pointerover", "pointerenter"];
 	await b.evaluate(
-		`(()=>{const a=document.querySelector('${NAV} a');for(const type of ${JSON.stringify(events)})a.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'${phone ? "touch" : "mouse"}'}));${phone ? "a.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1}))" : ""}})()`,
+		`(()=>{const a=document.querySelectorAll('${NAV} a')[1];for(const type of ${JSON.stringify(events)})a.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'${phone ? "touch" : "mouse"}'}));${phone ? "a.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1}))" : ""}})()`,
 	);
 	await b.wait(`document.querySelector('${CARD}')`);
 	await b.settled(CARD);

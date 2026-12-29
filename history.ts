@@ -63,5 +63,5 @@ export function useHistory(session: SessionId, conversation: ConversationKey) {
 	}, [read]);
 	const turns = useMemo(() => turnsOf(messagesOf(entries)), [entries]);
 	const available = hold.kind === "ready" && read !== undefined;
-	return { turns, available };
+	return { entries, turns, available };
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.0]
+
+- A turn in which the agent asked something has a dot beside its line: orange while it waits for your answer,
+  green once answered. The floating message says what was asked. It works with every request of Pi Roam (a
+  question, a form of a plugin, an approval).
+
 ## [0.1.0]
 
 First version of `session.outline`, from the Conversation Navigator of
