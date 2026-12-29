@@ -239,3 +239,25 @@
 .mark[data-mark="answered"] strong {
 	color: #22c55e;
 }
+.labelDot {
+	position: absolute;
+	right: 4px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #a855f7;
+	opacity: 0.6;
+}
+.labels {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 8px 0 0;
+	font-size: 12px;
+}
+.labels span {
+	padding: 1px 8px;
+	border: 1px solid #a855f7;
+	border-radius: 6px;
+	overflow-wrap: anywhere;
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.0]
+
+- A violet dot on the turns that have a label of `session.tree`, with the labels in the floating message.
+- Fainter dots.
+
 ## [0.2.0]
 
 - A turn in which the agent asked something has a dot beside its line: orange while it waits for your answer,

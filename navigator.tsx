@@ -14,6 +14,7 @@ import {
 import { useDestinationFlash } from "./destination.ts";
 import { placePreview, RAIL_GUTTER, RAIL_INSET, RAIL_WIDTH } from "./geometry.ts";
 import { useHistory } from "./history.ts";
+import { useLabels } from "./labels.ts";
 import { MarkDot, MarkLine, requestsByTurn } from "./marks.tsx";
 import { messages as texts } from "./messages.ts";
 import { type Turn, turnIndexAt } from "./model.ts";
@@ -186,6 +187,17 @@ export function Navigator({ session, conversation, root }: Props) {
 		previewTimer.current = setTimeout(() => setPreview(undefined), 160);
 	}
 	const requests = requestsByTurn(history.entries, history.turns);
+	// Only the entries of this conversation: a label on another branch belongs to no line here.
+	const labels = new Map<number, string[]>();
+	const all = useLabels(session);
+	if (all.length && history.turns.length) {
+		const here = new Set<number>(history.entries.map((entry) => entry.id));
+		for (const { entry, label } of all) {
+			if (!here.has(entry)) continue;
+			const turn = history.turns[turnIndexAt(history.turns, entry)]!.id;
+			labels.set(turn, [...(labels.get(turn) ?? []), label]);
+		}
+	}
 	const visible =
 		history.available &&
 		Boolean(link) &&
@@ -259,6 +271,7 @@ export function Navigator({ session, conversation, root }: Props) {
 										transform: `scaleX(${hovered === undefined ? 1 : 1 + 1.1 * Math.exp(-((index - hovered) ** 2) / 2.88)})`,
 									}}
 								/>
+								{labels.has(turn.id) && <i className={styles.labelDot} />}
 								{requests.get(turn.id)?.map((request) => (
 									<MarkDot key={request} request={request} />
 								))}
@@ -297,6 +310,14 @@ export function Navigator({ session, conversation, root }: Props) {
 						</a>
 					))}
 					<p className={styles.previewReply}>{preview.reply || t("noReply")}</p>
+					{labels.has(preview.id) && (
+						<p className={styles.labels}>
+							{labels.get(preview.id)!.map((label, i) => (
+								// biome-ignore lint/suspicious/noArrayIndexKey: two entries of a turn may carry one label
+								<span key={i}>{label}</span>
+							))}
+						</p>
+					)}
 					{requests.get(preview.id)?.map((request) => (
 						<MarkLine key={request} request={request} />
 					))}
