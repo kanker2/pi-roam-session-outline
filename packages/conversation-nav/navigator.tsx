@@ -297,6 +297,7 @@ export function Navigator({ session, conversation, root }: Props) {
 				<section
 					ref={previewElement}
 					className={styles.preview}
+					data-touch={touching.current ? "" : undefined}
 					style={previewPlacement}
 					onPointerEnter={(event) => {
 						touching.current = event.pointerType === "touch";
