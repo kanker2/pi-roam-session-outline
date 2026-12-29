@@ -1,79 +1,57 @@
-# Pi Roam Plugins
+# Outline rail
 
-English | [简体中文](README.zh-CN.md)
+A Pi Roam plugin (`session.outline`). It puts one short line at the right edge of the chat for each message of yours, so that you can read any of them and go back to it.
 
-<p>
-  <picture>
-    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/jerrywu001/pi-roam-plugins/main/packages/conversation-nav/assets/en/cover-mobile.webp">
-    <img src="packages/conversation-nav/assets/en/cover.webp" alt="Pi Roam Conversation Toolkit: timeline navigation, conversation search, message bookmarks, stash and shortcuts, image and video backgrounds" width="100%">
-  </picture>
-</p>
+This is a reduced version of the Conversation Navigator of [jerrywu001/pi-roam-plugins](https://github.com/jerrywu001/pi-roam-plugins) (`packages/conversation-nav`), by Wuchao. Thank you.
 
-Use **Conversation Toolkit** to find the key answers in long conversations. Need to ask a quick question mid-draft? Press <kbd>Ctrl + S</kbd> to stash your draft, then keep writing after you send.
+| Desktop | Phone |
+|---|---|
+| ![Desktop: the lines and the message of a line](assets/desktop.png) | ![Phone: the lines and the message after the first tap](assets/phone.png) |
 
-[Install](#installation)　[Settings entry](#settings-entry)　[Guide](packages/conversation-nav/)　[Shortcuts](packages/conversation-nav/#shortcuts)　[Image and video backgrounds](packages/conversation-nav/#desktop-background)　[Troubleshooting](docs/installation.md)
+## What it does
 
-## Demo
+- One line for each message of yours, at the top right of the chat. The line of the message on screen is brighter.
+- Mouse: hover a line to read the message and the start of the reply. Click to go to it.
+- Phone: the first tap shows the message. A second tap, on the line or on the message shown, goes to it.
+- The lines use the full height of the chat. When they do not fit, scroll them with the wheel or drag them.
+- The chat does not move and does not get narrower.
 
-https://github.com/user-attachments/assets/00dcda48-da17-434f-8ac5-fd1279c5af39
+## What changed from the original
 
-(53 seconds, no sound): search, timeline previews, bookmarks, draft stash and a video background.
+- Kept: the outline lines and their preview.
+- Changed: position (top right), colour (the link blue of Pi Roam), height (all of the chat), and the two taps on a phone.
+- Removed: search, bookmarks, prompt history, composer shortcuts, image thumbnails, backgrounds, settings, the page-reload button and the added content security policy sources.
 
-## Installation
+## Install
 
-**In-app install · Git**　Open **Plugins → Add plugin** in Pi Roam, paste the line below into **Source**, and click **Look up**. Confirm it is `Conversation Toolkit`, review the permissions, then install.
-
-```text
-git:github.com/jerrywu001/pi-roam-plugins@main
-```
-
-**Official command line · Git**　If your terminal can run `pi-roam --version`, you can also use the Git command below. Either method is enough.
+You need Pi Roam 1.10.0 or later.
 
 ```sh
-pi-roam plugin install git:https://github.com/jerrywu001/pi-roam-plugins@main
+pi-roam install git:github.com/kanker2/pi-roam-session-outline
 ```
 
-<details>
-<summary>npm single-plugin install · in-app source and official command (requires the Pi server to support npm)</summary>
+Then reload the page. If you have `wuchao.conversation-nav`, remove it first, or you see two sets of lines.
 
-Git installs every plugin in the repository; npm installs only [Conversation Toolkit](https://www.npmjs.com/package/@wc57242263/pi-roam-conversation-toolkit). Using npm requires that **the server running Pi can invoke npm**.
+## Limits
 
-Enter this in the app's **Source** field:
+- On a narrow screen, the lines are at the very edge and can touch your message bubbles.
+- Older messages load 1.5 seconds after you open a session. Until then, the outline shows only the recent messages.
+- To draw all the lines, the plugin reads the whole conversation from your server, 100 entries at a time.
+- Pi Roam has no plugin slot beside the chat, so the plugin finds the chat by the marks in the page. A Pi Roam update can break this.
 
-```text
-npm:@wc57242263/pi-roam-conversation-toolkit
-```
+## Permissions and privacy
 
-Or run this in a terminal:
+The plugin runs in the page only. It reads the conversation that you have open, with your access. It stores nothing and it sends nothing to other services.
+
+## Development
 
 ```sh
-pi-roam plugin install npm:@wc57242263/pi-roam-conversation-toolkit
+npm install
+npm run check
+npm test
+CHROMIUM_BIN=/usr/bin/chromium PI_ROAM_BROWSER_TESTS=1 npm test
 ```
 
-If it says `npm isn't available to this Pi`, use Git instead. Even when npm works in your terminal, the desktop Pi may not be able to use it.
+## License
 
-</details>
-
-Already installed the Git version? Update it directly on the **Plugins** page; there is no need to uninstall it or install the npm version. [Command-line test results and common errors](https://github.com/jerrywu001/pi-roam-plugins/blob/main/docs/installation.md#official-command-line)
-
-## Settings entry
-
-**Coding left sidebar → Conversation Toolkit settings, under Search**. No conversation needs to be open first.
-
-![Conversation Toolkit settings in the Coding sidebar](packages/conversation-nav/assets/en/screenshots/settings-entry.webp)
-
-Under **General** you can change shortcuts, toggle prompt history and adjust the timeline node count. **Background** appears on desktop only and supports images and muted looping MP4. [See other entry points and settings screenshots](packages/conversation-nav/#settings-entry)
-
-## Try these first
-
-| Want to | How |
-| --- | --- |
-| [Return to an earlier turn](packages/conversation-nav/#timeline-navigation) | Hover the timeline to preview a summary, click to jump back to the original message. |
-| [Search a keyword or code name](packages/conversation-nav/#search-and-bookmarks) | Press <kbd>Ctrl</kbd> + <kbd>F</kbd>, type a keyword, press <kbd>Enter</kbd> to jump. |
-| [Bookmark important replies](packages/conversation-nav/#search-and-bookmarks) | Click the bookmark icon beside a preview or search result, then search only bookmarked messages. |
-| [Reuse prompts or stash a draft](packages/conversation-nav/#composer) | Press <kbd>↑</kbd> in an empty composer for your previous prompt; press <kbd>Ctrl</kbd> + <kbd>S</kbd> mid-draft to stash it. |
-| [Change the image or video background](packages/conversation-nav/#desktop-background) | Upload an image or MP4 under **Background** and drag the sliders to preview the effect. |
-
-Ctrl on Mac means **Control**, not Command. For everything else, see [the guide and shortcut table](packages/conversation-nav/).
-
-[Development guide](docs/development.md) · [Release process](docs/releasing.md) · [Plugin conventions](docs/pi-roam-conventions.md) · [MIT license](LICENSE)
+[MIT](LICENSE). Copyright (c) 2026 Wuchao (jerrywu001) and kanker2.

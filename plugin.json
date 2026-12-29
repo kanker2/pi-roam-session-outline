@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "session.outline",
+	"version": "0.1.0",
+	"title": "Outline rail",
+	"description": "One line per message of yours at the edge of the chat: hover or tap to read it, click or tap again to go to it.",
+	"icon": "steps"
+}

@@ -1,36 +1,50 @@
 {
-	"name": "pi-roam-plugins",
-	"version": "0.0.0",
-	"private": true,
+	"name": "pi-roam-session-outline",
+	"version": "0.1.0",
+	"description": "One line per message of yours at the edge of the chat: hover or tap to read it, click or tap again to go to it.",
 	"type": "module",
 	"license": "MIT",
-	"workspaces": [
-		"packages/*"
-	],
-	"chord": {
-		"plugins": [
-			"packages/*"
-		]
-	},
 	"engines": {
 		"node": ">=26.15.1"
 	},
-	"scripts": {
-		"format": "biome check --write scripts package.json biome.json && npm run format --workspaces --if-present",
-		"check": "npm run validate && biome check scripts package.json biome.json && npm run check --workspaces --if-present",
-		"test": "npm run test --workspaces --if-present",
-		"validate": "node scripts/validate.mjs",
-		"plugin:new": "node scripts/new-plugin.mjs",
-		"version:plugin": "node scripts/version-plugin.mjs",
-		"pack:plugin": "node scripts/pack-plugin.mjs"
+	"keywords": [
+		"pi-roam-plugin",
+		"pi-roam",
+		"outline"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/kanker2/pi-roam-session-outline.git"
 	},
+	"homepage": "https://github.com/kanker2/pi-roam-session-outline",
+	"bugs": {
+		"url": "https://github.com/kanker2/pi-roam-session-outline/issues"
+	},
+	"files": [
+		"*.ts",
+		"*.tsx",
+		"*.css",
+		"plugin.json",
+		"tsconfig.json",
+		"biome.json",
+		"README.md",
+		"CHANGELOG.md",
+		"LICENSE",
+		"assets/"
+	],
 	"peerDependencies": {
 		"@earendil-works/pi-roam": "^1.10.0"
 	},
 	"devDependencies": {
-		"@earendil-works/pi-roam": "1.11.0",
 		"@biomejs/biome": "2.3.5",
-		"typescript": "7.1.2",
-		"@types/node": "22.19.19"
-	}
+		"@earendil-works/pi-roam": "1.11.0",
+		"@types/node": "22.19.19",
+		"typescript": "7.1.2"
+	},
+	"scripts": {
+		"format": "biome check --write .",
+		"check": "tsc -p . && biome check --error-on-warnings . && pi-roam plugin check .",
+		"test": "node --import @earendil-works/pi-roam/v1/testing/register --test \"test/*.test.ts\""
+	},
+	"private": true
 }

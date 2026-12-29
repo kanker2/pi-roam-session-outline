@@ -1,13 +1,3 @@
 node_modules/
-.env
-.env.*
-!.env.example
-.npmrc
-.DS_Store
-.agent-work/
-coverage/
-artifacts/
 *.tgz
 *.log
-playwright-report/
-test-results/
